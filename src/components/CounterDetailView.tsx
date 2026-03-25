@@ -25,44 +25,72 @@ function buildMarkdown(
   tokenCount: number | undefined,
 ): string {
   const tokensValue =
-    tokenCount !== undefined ? formatNumber(tokenCount) : "Loading...";
+    tokenCount !== undefined ? formatNumber(tokenCount) : "...";
 
   const lang = detectLanguage(text);
   const langLabel = lang.toUpperCase();
   const reading = readingTimeMinutes(stats.words, lang);
   const speaking = speakingTimeMinutes(stats.words, lang);
 
-  const cleanedSentence = stats.longestSentence.text.replace(/\n/g, " ");
-  const longestText =
-    cleanedSentence.length > 100
-      ? cleanedSentence.slice(0, 100) + "..."
-      : cleanedSentence;
-
-  const sections = [
-    [`Tokens: ${tokensValue}`],
+  const rows: [string, string, string, string][] = [
     [
-      `Words: ${formatNumber(stats.words)}`,
-      `Sentences: ${formatNumber(stats.sentences)}`,
-      `Paragraphs: ${formatNumber(stats.paragraphs)}`,
-      `Lines: ${formatNumber(stats.lines)}`,
+      "Слова",
+      formatNumber(stats.words),
+      "Предложения",
+      formatNumber(stats.sentences),
     ],
     [
-      `Unique words: ${formatNumber(stats.uniqueWords)}`,
-      `Avg word length: ${stats.averageWordLength} chars`,
-      `Avg sentence length: ${stats.averageSentenceLength} words`,
-      `Longest sentence (${stats.longestSentence.words} words): \`${longestText}\``,
+      "Символы",
+      formatNumber(stats.characters),
+      "Абзацы",
+      formatNumber(stats.paragraphs),
     ],
     [
-      `Characters: ${formatNumber(stats.characters)}`,
-      `Characters (no spaces): ${formatNumber(stats.charactersNoSpaces)}`,
+      "Без пробелов",
+      formatNumber(stats.charactersNoSpaces),
+      "Строки",
+      formatNumber(stats.lines),
     ],
     [
-      `Reading time: ~${reading} min (${langLabel})`,
-      `Speaking time: ~${speaking} min (${langLabel})`,
+      "Уникальные слова",
+      formatNumber(stats.uniqueWords),
+      "Средняя длина слова",
+      `${stats.averageWordLength}`,
     ],
+    [
+      "Средняя длина предложения",
+      `${stats.averageSentenceLength}`,
+      "Самое длинное предложение",
+      `${stats.longestSentence.words}`,
+    ],
+    ["Чтение", `~${reading} мин`, "Речь", `~${speaking} мин`],
   ];
 
-  return sections.map((group) => group.join("\n\n")).join("\n\n---\n\n");
+  const lw1 = Math.max(...rows.map((r) => r[0].length));
+  const vw1 = Math.max(...rows.map((r) => r[1].length));
+  const lw2 = Math.max(...rows.map((r) => r[2].length));
+  const vw2 = Math.max(...rows.map((r) => r[3].length));
+  const c1 = lw1 + vw1 + 3;
+  const c2 = lw2 + vw2 + 3;
+  const top = `┌${"─".repeat(c1 + 1)}┬${"─".repeat(c2 + 1)}┐`;
+  const bot = `└${"─".repeat(c1 + 1)}┴${"─".repeat(c2 + 1)}┘`;
+
+  const body = rows
+    .map(
+      (r) =>
+        `│ ${r[0].padEnd(lw1)}  ${r[1].padStart(vw1)} │ ${r[2].padEnd(lw2)}  ${r[3].padStart(vw2)} │`,
+    )
+    .join("\n");
+
+  const table = `\`\`\`\n${top}\n${body}\n${bot}\n\`\`\``;
+
+  const longestSentence = stats.longestSentence.text.replace(/\n/g, " ").trim();
+
+  return [
+    `# ${tokensValue} tokens (${langLabel})`,
+    table,
+    `\`\`\`\n${longestSentence}\n\`\`\``,
+  ].join("\n\n");
 }
 
 export function CounterDetailView({
