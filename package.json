@@ -15,14 +15,6 @@
       "description": "Count words, characters, and tokens in selected text with detailed view",
       "mode": "view",
       "keywords": ["token", "word", "character", "count", "llm"]
-    },
-    {
-      "name": "counter-hud",
-      "title": "Count Tokens (HUD)",
-      "subtitle": "Token Counter",
-      "description": "Quick token count shown as HUD notification",
-      "mode": "no-view",
-      "keywords": ["token", "word", "character", "count", "hud", "quick"]
     }
   ],
   "preferences": [
@@ -42,6 +34,15 @@
       "description": "Bearer token for LiteLLM proxy authentication",
       "required": true,
       "placeholder": "sk-..."
+    },
+    {
+      "name": "model",
+      "type": "textfield",
+      "title": "Model",
+      "description": "Model name for token counting",
+      "required": false,
+      "default": "Google - Gemini Flash",
+      "placeholder": "Google - Gemini Flash"
     }
   ],
   "dependencies": {

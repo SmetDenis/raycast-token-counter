@@ -1,14 +1,7 @@
 export interface Preferences {
   apiUrl: string;
   apiKey: string;
-}
-
-export interface Model {
-  id: string;
-}
-
-export interface ModelsResponse {
-  data: Model[];
+  model: string;
 }
 
 export interface TokenCountResponse {
