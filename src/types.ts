@@ -12,6 +12,7 @@ export interface TextStats {
   words: number;
   characters: number;
   charactersNoSpaces: number;
+  charactersClean: number;
   lines: number;
   sentences: number;
   paragraphs: number;

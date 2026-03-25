@@ -42,8 +42,8 @@ function buildMarkdown(
     [
       "Символы",
       formatNumber(stats.characters),
-      "Абзацы",
-      formatNumber(stats.paragraphs),
+      "Без разметки",
+      formatNumber(stats.charactersClean),
     ],
     [
       "Без пробелов",
@@ -54,14 +54,14 @@ function buildMarkdown(
     [
       "Уникальные слова",
       formatNumber(stats.uniqueWords),
-      "Средняя длина слова",
-      `${stats.averageWordLength}`,
+      "Абзацы",
+      formatNumber(stats.paragraphs),
     ],
     [
+      "Средняя длина слова",
+      `${stats.averageWordLength}`,
       "Средняя длина предложения",
       `${stats.averageSentenceLength}`,
-      "Самое длинное предложение",
-      `${stats.longestSentence.words}`,
     ],
     ["Чтение", `~${reading} мин`, "Речь", `~${speaking} мин`],
   ];
@@ -85,10 +85,12 @@ function buildMarkdown(
   const table = `\`\`\`\n${top}\n${body}\n${bot}\n\`\`\``;
 
   const longestSentence = stats.longestSentence.text.replace(/\n/g, " ").trim();
+  const longestLabel = `Самое длинное предложение (${stats.longestSentence.words} слов):`;
 
   return [
     `# ${tokensValue} tokens (${langLabel})`,
     table,
+    longestLabel,
     `\`\`\`\n${longestSentence}\n\`\`\``,
   ].join("\n\n");
 }
