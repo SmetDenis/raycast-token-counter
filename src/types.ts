@@ -15,4 +15,8 @@ export interface TextStats {
   lines: number;
   sentences: number;
   paragraphs: number;
+  uniqueWords: number;
+  averageWordLength: number;
+  averageSentenceLength: number;
+  longestSentence: { text: string; words: number };
 }

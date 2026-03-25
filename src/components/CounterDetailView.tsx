@@ -32,6 +32,12 @@ function buildMarkdown(
   const reading = readingTimeMinutes(stats.words, lang);
   const speaking = speakingTimeMinutes(stats.words, lang);
 
+  const cleanedSentence = stats.longestSentence.text.replace(/\n/g, " ");
+  const longestText =
+    cleanedSentence.length > 100
+      ? cleanedSentence.slice(0, 100) + "..."
+      : cleanedSentence;
+
   const sections = [
     [`Tokens: ${tokensValue}`],
     [
@@ -39,6 +45,12 @@ function buildMarkdown(
       `Sentences: ${formatNumber(stats.sentences)}`,
       `Paragraphs: ${formatNumber(stats.paragraphs)}`,
       `Lines: ${formatNumber(stats.lines)}`,
+    ],
+    [
+      `Unique words: ${formatNumber(stats.uniqueWords)}`,
+      `Avg word length: ${stats.averageWordLength} chars`,
+      `Avg sentence length: ${stats.averageSentenceLength} words`,
+      `Longest sentence (${stats.longestSentence.words} words): \`${longestText}\``,
     ],
     [
       `Characters: ${formatNumber(stats.characters)}`,
