@@ -21,8 +21,8 @@ npm run fix-lint   # Автоисправление lint-ошибок (ray lint 
 
 ```
 src/
-├── count-tokens.tsx       # Команда: Detail view с подробной статистикой
-├── count-tokens-hud.tsx   # Команда: HUD/toast — быстрый результат без окна Raycast
+├── counter.tsx             # Команда: Detail view с подробной статистикой
+├── counter-hud.tsx         # Команда: HUD/toast — быстрый результат без окна Raycast
 ├── api/
 │   └── litellm.ts         # API-клиент для LiteLLM proxy
 ├── components/            # React-компоненты (Detail views, Action panels)
@@ -44,8 +44,8 @@ POST {baseUrl}/utils/token_counter
 Authorization: Bearer {apiKey}
 Content-Type: application/json
 
-Body: { "model": "...", "text": "..." }
-Response: { "token_count": N }
+Body: { "model": "...", "prompt": "..." }
+Response: { "total_tokens": N }
 ```
 
 ### Список моделей

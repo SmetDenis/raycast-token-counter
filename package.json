@@ -1,0 +1,65 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "token-counter",
+  "title": "Token Counter",
+  "description": "Count words, characters, and tokens in selected text via LiteLLM proxy",
+  "icon": "icon.png",
+  "author": "smetdenis",
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "counter",
+      "title": "Count Tokens",
+      "subtitle": "Token Counter",
+      "description": "Count words, characters, and tokens in selected text with detailed view",
+      "mode": "view",
+      "keywords": ["token", "word", "character", "count", "llm"]
+    },
+    {
+      "name": "counter-hud",
+      "title": "Count Tokens (HUD)",
+      "subtitle": "Token Counter",
+      "description": "Quick token count shown as HUD notification",
+      "mode": "no-view",
+      "keywords": ["token", "word", "character", "count", "hud", "quick"]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiUrl",
+      "type": "textfield",
+      "title": "LiteLLM API URL",
+      "description": "Base URL of the LiteLLM proxy server",
+      "required": false,
+      "default": "https://litellm.konigs.i234.me",
+      "placeholder": "https://litellm.example.com"
+    },
+    {
+      "name": "apiKey",
+      "type": "password",
+      "title": "API Key",
+      "description": "Bearer token for LiteLLM proxy authentication",
+      "required": true,
+      "placeholder": "sk-..."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.1",
+    "@raycast/utils": "^2.2.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.1.1",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build -e dist",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  }
+}
